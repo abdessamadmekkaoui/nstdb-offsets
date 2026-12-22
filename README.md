@@ -1,7 +1,7 @@
 # nstdb-offsets
 
 Code and results for the paper **"Constant Offsets in the MIT-BIH Noise Stress Test Records Inflate ECG Denoising
-Results"** (A. Mekkaoui, M. H. El Yousfi Alaoui; submitted to *Physiological Measurement*).
+Results"** (A. Mekkaoui, M. H. El Yousfi Alaoui).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24399494.svg)](https://doi.org/10.5281/zenodo.24399494)
 
