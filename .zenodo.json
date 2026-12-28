@@ -3,9 +3,9 @@
   "upload_type": "software",
   "description": "Code and results for the paper 'Constant offsets in the MIT-BIH Noise Stress Test records inflate ECG denoising gains by up to 11 dB: origin, measurement and correction'. The WFDB program nst holds a continuity term constant over every 2-minute segment of the records it makes. On the first ECG channel, these offsets account for 85-92 % of the added noise variance and add about 8-11 dB to the SNR improvement of methods that remove the band below 0.5 Hz (about 5-7 dB on the second channel). The repository reads the published NSTDB records with an independent decoder, re-implements nst, compares the output of the official program byte for byte, measures the effect on 48 MIT-BIH records for em, ma and bw noise, re-runs a published evaluation protocol, and provides a tool that removes the offsets.",
   "creators": [
-    {"name": "Mekkaoui, Abdessamad", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"},
-    {"name": "El Yousfi Alaoui, My Hachem", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca; ENSAM, Mohammed V University in Rabat, Morocco"},
-    {"name": "Makhir, Abdelmalek", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"}
+    {"name": "Mekkaoui, Abdessamad", "orcid": "0009-0003-6676-8127", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"},
+    {"name": "El Yousfi Alaoui, My Hachem", "orcid": "0009-0003-3751-2878", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca; ENSAM, Mohammed V University in Rabat, Morocco"},
+    {"name": "Makhir, Abdelmalek", "orcid": "0009-0001-0545-818X", "affiliation": "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"}
   ],
   "license": "MIT",
   "keywords": ["ECG denoising", "MIT-BIH Noise Stress Test Database", "nst", "WFDB", "benchmark", "PhysioNet"],

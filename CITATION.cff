@@ -17,14 +17,15 @@ authors:
   - family-names: Mekkaoui
     given-names: Abdessamad
     affiliation: "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0003-6676-8127"
   - family-names: El Yousfi Alaoui
     given-names: My Hachem
     affiliation: "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca; ENSAM, Mohammed V University in Rabat, Morocco"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0003-3751-2878"
   - family-names: Makhir
     given-names: Abdelmalek
     affiliation: "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"
+    orcid: "https://orcid.org/0009-0001-0545-818X"
 keywords:
   - ECG denoising
   - MIT-BIH Noise Stress Test Database

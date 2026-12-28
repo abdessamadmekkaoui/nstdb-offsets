@@ -23,7 +23,7 @@ Any denoising method that removes the band below 0.5 Hz removes them at no cost,
 | `scripts/s02b_nst_official.py` | step 2b: runs the **official** nst program (not included) with the commands of the original script `nstdbgen-` and compares the 12 records byte for byte |
 | `scripts/s03_inflation_48_records.py` | step 3: inflation of the SNR improvement, 48 records x em/ma/bw x 24/12/0 dB, 4 methods |
 | `scripts/s04_published_bandpass_gain.py` | step 4: band-pass gain on the published records, with and without offsets |
-| `scripts/s05_sensors2026_reproduction.py` | step 5: re-run of the evaluation protocol of Hanzala et al., *Sensors* 2026 |
+| `scripts/s05_sensors2026_reproduction.py` | step 5: re-run of the study of Hanzala et al., *Sensors* 2026: evaluation protocol, pre-filter alone and complete wavelet chain, with the settings of their supplementary file S1 |
 | `scripts/s06_second_channel.py` | step 6: offsets and inflation on the second ECG channel of the 48 records |
 | `scripts/remove_offsets.py` | **tool**: removes the per-segment offsets from a record made by nst |
 | `scripts/make_figures.py` | figures 1-3 of the paper |
@@ -85,7 +85,7 @@ rule (median QRS amplitude and mean 1-s noise variance, where nst uses 5 % trimm
 ## Changes
 
 - **1.2.0**: exact replay with the printed gains (step 2), official rebuild script (step 2b), second ECG channel
-  (step 6), two studies added to the survey (47 classified), vector figures, corrected text.
+  (step 6), complete re-run of a published study (step 5), two studies added to the survey (47 classified), vector figures, corrected text.
 - **1.1.0**: version of 21 November 2026.
 
 ## Data and licences
