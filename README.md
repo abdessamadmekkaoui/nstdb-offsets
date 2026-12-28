@@ -1,7 +1,6 @@
 # nstdb-offsets
 
-Code and results for the paper **"Constant Offsets in the MIT-BIH Noise Stress Test Records Inflate ECG Denoising
-Results"** (A. Mekkaoui, M. H. El Yousfi Alaoui).
+Code and results for the paper **"Constant offsets in the MIT-BIH Noise Stress Test records inflate ECG denoising gains by up to 11 dB: origin, measurement and correction"** (A. Mekkaoui, M. H. El Yousfi Alaoui, A. Makhir).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24399494.svg)](https://doi.org/10.5281/zenodo.24399494)
 
@@ -10,10 +9,8 @@ Results"** (A. Mekkaoui, M. H. El Yousfi Alaoui).
 The WFDB program `nst` makes the noise stress test records of the MIT-BIH Noise Stress Test Database (NSTDB): it adds
 a noise record to a clean ECG in 2-minute segments, switched on and off from minute 5. To keep its output free of
 jumps at each switch, nst adds a continuity term and **holds it constant for the whole next segment**. The records it
-makes therefore carry a constant offset in every segment. These offsets carry **85-92 % of the added noise variance**.
-Any denoising method that removes the band below 0.5 Hz removes them at no cost, and its SNR improvement rises by
-**about 8 dB (em) to 11 dB (ma)**. On the 12 published records (118e24 ... 119e_6), a band-pass filter gains about
-+10 dB as published and about +2 dB once the offsets are removed.
+makes therefore carry a constant offset in every segment. On the first ECG channel, these offsets account for **85-92 % of the added noise variance**.
+Any denoising method that removes the band below 0.5 Hz removes them at no cost, and its SNR improvement rises by **about 8 dB (em) to 11 dB (ma)**. On the second channel the effect is smaller (about 5 to 7 dB). On the 12 published records (118e24 ... 119e_6), a band-pass filter gains +10.0 dB on average as published and +1.9 dB once the offsets are removed.
 
 ## Repository layout
 
@@ -22,14 +19,16 @@ Any denoising method that removes the band below 0.5 Hz removes them at no cost,
 | `scripts/common.py` | data paths, independent WFDB format 212/16 reader, nst noise model, offset fit, metric, methods |
 | `scripts/download_data.py` | downloads NSTDB and the MIT-BIH Arrhythmia Database from PhysioNet into `data/` |
 | `scripts/s01_published_records.py` | step 1: the offsets in the 12 published records (two independent readers) |
-| `scripts/s02_nst_replay.py` | step 2: nst re-implemented from `app/nst.c`; rebuilds the published records |
+| `scripts/s02_nst_replay.py` | step 2: nst re-implemented from `app/nst.c`; with the gains printed by nst it reproduces every sample of the 12 records in both channels, except the very last one |
+| `scripts/s02b_nst_official.py` | step 2b: runs the **official** nst program (not included) with the commands of the original script `nstdbgen-` and compares the 12 records byte for byte |
 | `scripts/s03_inflation_48_records.py` | step 3: inflation of the SNR improvement, 48 records x em/ma/bw x 24/12/0 dB, 4 methods |
 | `scripts/s04_published_bandpass_gain.py` | step 4: band-pass gain on the published records, with and without offsets |
 | `scripts/s05_sensors2026_reproduction.py` | step 5: re-run of the evaluation protocol of Hanzala et al., *Sensors* 2026 |
+| `scripts/s06_second_channel.py` | step 6: offsets and inflation on the second ECG channel of the 48 records |
 | `scripts/remove_offsets.py` | **tool**: removes the per-segment offsets from a record made by nst |
 | `scripts/make_figures.py` | figures 1-3 of the paper |
-| `results/` | outputs of steps 1-5 (Markdown and CSV) and the literature survey |
-| `figures/` | figures 1-3 (PNG) |
+| `results/` | outputs of steps 1-6 (Markdown and CSV) and the literature survey |
+| `figures/` | figures 1-3 (`p5_fig*.pdf` and `.png`) |
 
 ## How to reproduce
 
@@ -41,9 +40,12 @@ cd scripts
 python download_data.py                 # about 110 MB from PhysioNet into ../data
 python s01_published_records.py         # seconds
 python s02_nst_replay.py                # about 1 minute
+python s02b_nst_official.py --nst /path/to/nst   # needs nst and sigamp of the WFDB Software Package 10.7.0
+
 python s03_inflation_48_records.py 8    # 8 processes; tens of minutes
 python s04_published_bandpass_gain.py
 python s05_sensors2026_reproduction.py
+python s06_second_channel.py 8          # 8 processes; tens of minutes
 python make_figures.py
 ```
 
@@ -78,8 +80,13 @@ with and without the offsets.
 
 Score = SNR improvement against the clean reference (MIT-BIH record with two-stage median baseline removed and 60 /
 120 Hz notches), means removed, from 5:00 to 10 s before the end. The noise gain follows a simplified form of nst's SNR
-rule (median QRS amplitude and mean 1-s noise variance, where nst uses 5 % trimmed means); the inflation does not
-depend on the level.
+rule (median QRS amplitude and mean 1-s noise variance, where nst uses 5 % trimmed means); for the three baseline-removal methods, the inflation does not depend on the level for em and ma, and for bw it varies by less than 0.7 dB. The two-stage median filter also builds the clean reference, so its absolute score is favoured.
+
+## Changes
+
+- **1.2.0**: exact replay with the printed gains (step 2), official rebuild script (step 2b), second ECG channel
+  (step 6), two studies added to the survey (47 classified), vector figures, corrected text.
+- **1.1.0**: version of 21 November 2026.
 
 ## Data and licences
 
@@ -92,6 +99,6 @@ depend on the level.
 
 See `CITATION.cff` (GitHub shows a "Cite this repository" button). Please cite the paper and the Zenodo archive:
 
-Mekkaoui A, El Yousfi Alaoui MH. nstdb-offsets: per-segment offsets in MIT-BIH Noise Stress Test records and their
+Mekkaoui A, El Yousfi Alaoui MH, Makhir A. nstdb-offsets: per-segment offsets in MIT-BIH Noise Stress Test records and their
 effect on ECG denoising scores. Zenodo, 2026. doi:[10.5281/zenodo.24399494](https://doi.org/10.5281/zenodo.24399494)
 (all versions; v1.0.0 = doi:10.5281/zenodo.24399495).

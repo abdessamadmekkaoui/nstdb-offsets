@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper (preferred-citation) and this archive."
 title: "nstdb-offsets: per-segment offsets in MIT-BIH Noise Stress Test records and their effect on ECG denoising scores"
 type: software
-version: 1.1.0
-date-released: 2026-11-21
+version: 1.2.0
 license: MIT
 doi: 10.5281/zenodo.24399494
 identifiers:
@@ -23,18 +22,23 @@ authors:
     given-names: My Hachem
     affiliation: "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca; ENSAM, Mohammed V University in Rabat, Morocco"
     # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Makhir
+    given-names: Abdelmalek
+    affiliation: "BRET Lab, Mohammed VI University of Sciences and Health (UM6SS), Casablanca, Morocco"
 keywords:
   - ECG denoising
   - MIT-BIH Noise Stress Test Database
   - nst
   - benchmark
   - PhysioNet
-# After the paper is published, add it here:
+# After the arXiv / journal version exists, add it here:
 # preferred-citation:
 #   type: article
-#   title: "Constant Offsets in the MIT-BIH Noise Stress Test Records Inflate ECG Denoising Results"
+#   title: "Constant offsets in the MIT-BIH Noise Stress Test records inflate ECG denoising gains by up to 11 dB: origin, measurement and correction"
 #   authors:
 #     - family-names: Mekkaoui
 #       given-names: Abdessamad
 #     - family-names: El Yousfi Alaoui
 #       given-names: My Hachem
+#     - family-names: Makhir
+#       given-names: Abdelmalek
